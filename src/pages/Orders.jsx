@@ -1,3 +1,4 @@
+import ReplacementStatus from '../components/ReplacementStatus';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { orderService } from '../services/index.js';
@@ -995,6 +996,7 @@ function OrderCard({ order, onCancelClick, onReturnClick, onReviewClick }) {
               </div>
             )}
 
+            {(isReplacementApproved || status === 'Delivered') && <ReplacementStatus orderId={order.id} />}
             {isReplacementApproved && (
               <div className="ord-requested-badge" style={{ background: '#eef6ff', borderColor: '#90c2f5', color: '#1a56a0' }}>
                 ✅ Replacement approved by seller · A replacement item will be shipped to you
